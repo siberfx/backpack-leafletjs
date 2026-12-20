@@ -83,6 +83,13 @@ Make sure both columns are fillable on your model:
 protected $fillable = ['lat', 'lng'];
 ```
 
+The coordinates come from the browser, so validate them on the server as well, for example in your form request or CRUD controller:
+
+```php
+'lat' => ['nullable', 'numeric', 'between:-90,90'],
+'lng' => ['nullable', 'numeric', 'between:-180,180'],
+```
+
 ### Using the trait
 
 `LeafletCrud` adds the field using the column names from the config. Extra field settings such as `tab`, `label` or `hint` are merged in:
@@ -171,6 +178,8 @@ MAPS_MAPBOX_STYLE=mapbox/streets-v12
 ```
 
 If `mapbox` is selected without a token, the map falls back to OpenStreetMap.
+
+The token is sent to every visitor's browser, so use only a **public** token (`pk.…`). Never use a secret token (`sk.…`). In the Mapbox dashboard, restrict the public token to your own domains.
 
 ### Customising the views
 
